@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="2030이 인생영화로 자주 꼽는 20편에, 교훈과 의미가 깊어 평이 좋은 12편을 더한 32편. 장르별로 보고, 본 영화는 체크하고, 오늘 기분으로 한 편 뽑아보세요." />
+    <meta name="description" content="2030이 인생영화로 자주 꼽는 20편에, 교훈과 의미가 깊어 평이 좋은 12편을 더한 32편. 어느 OTT에서 볼 수 있는지도 함께 알려드려요. 장르별로 보고, 본 영화는 체크하고, 오늘 기분으로 한 편 뽑아보세요." />
     <link rel="icon" href="data:," />
     <title>인생영화 리스트</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -125,6 +125,16 @@
       .card-meta{margin-top:.125rem;display:block;font-size:.75rem;color:var(--dim)}
       .card-blurb{margin-top:.25rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.8125rem;line-height:1.4;color:var(--dim)}
       .card-stars{margin-top:.25rem;display:flex;align-items:center;gap:.125rem;color:var(--gold)}
+      .ott-row{margin-top:.375rem;display:flex;flex-wrap:wrap;gap:.25rem}
+      .ott-chip{display:inline-flex;align-items:center;gap:.3125rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);padding:.1875rem .5rem;font-size:.6875rem;font-weight:600;line-height:1.3;color:var(--text)}
+      .ott-chip .dot{width:.4375rem;height:.4375rem;border-radius:999px;flex-shrink:0}
+      .ott-chip.muted{color:var(--dim);font-weight:500}
+      .pick-ott{margin-top:.625rem}
+      .pick-ott .ott-label{display:block;margin-bottom:.375rem;font-size:.75rem;font-weight:600;color:#a79f8a}
+      .pick-ott .ott-row{margin-top:0}
+      .pick-ott .ott-chip{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f5efe2}
+      .pick-ott .ott-chip.muted{color:#a79f8a}
+      .ott-footnote{margin:2.5rem 0 0;font-size:.8125rem;line-height:1.6;color:var(--dim)}
 
       /* Detail sheet */
       .overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
@@ -147,6 +157,12 @@
       .lesson-box{margin-top:1rem;border-radius:.75rem;background:var(--accent-soft);padding:.875rem 1rem}
       .lesson-box p{margin:0;font-size:.9375rem;line-height:1.6}
       .lesson-box .lesson-label{margin-bottom:.25rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+      .ott-box{margin-top:1rem;border:1px solid var(--border);border-radius:.75rem;padding:.875rem 1rem}
+      .ott-box .ott-title{margin:0;font-size:.875rem;font-weight:700}
+      .ott-box .ott-row{margin-top:.5rem}
+      .ott-box .ott-chip{font-size:.8125rem;padding:.3125rem .6875rem}
+      .ott-box .ott-sub{margin:.5rem 0 0;font-size:.8125rem;line-height:1.55;color:var(--dim)}
+      .ott-box .ott-asof{margin:.625rem 0 0;font-size:.75rem;color:var(--dim)}
       .watched-at{margin:.5rem 0 0;font-size:.875rem;color:var(--dim)}
       .sheet-actions{margin-top:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
       .sheet-actions button{display:flex;align-items:center;justify-content:center;gap:.375rem;border-radius:999px;padding:.75rem 0;font-size:.875rem;font-weight:700;background:var(--surface2)}
@@ -203,7 +219,7 @@
         <div class="search-row">
           <label class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search" type="search" aria-label="영화 검색" placeholder="제목, 감독으로 검색" autocomplete="off" />
+            <input id="search" type="search" aria-label="영화 검색" placeholder="제목, 감독, OTT로 검색 (예: 넷플릭스)" autocomplete="off" />
           </label>
           <select id="sort" aria-label="정렬">
             <option value="recommended">추천순</option>
@@ -221,6 +237,7 @@
       <div class="wrap">
         <p class="notice" id="notice" role="status" hidden></p>
         <div id="list-area"></div>
+        <p class="ott-footnote">포스터 아래 표시는 구독으로 볼 수 있는 국내 OTT이고, 구독 제공이 없으면 대여·구매 가능한 곳을 적었어요. 2026년 12월 21일 한국 기준으로 키노라이츠·JustWatch에서 확인했고, 제공 여부는 시간이 지나면 바뀔 수 있어요.</p>
       </div>
     </main>
 
@@ -266,6 +283,65 @@
         { key: "shoplifters", title: "어느 가족", original: "Shoplifters", year: 2018, genre: "교훈·의미", director: "고레에다 히로카즈", blurb: "혈연이 아니어도 가족일 수 있는가", moods: ["생각할 거리가 필요할 때", "울고 싶을 때"], lesson: "가족을 만드는 건 피가 아니라, 함께 보낸 시간과 돌봄이라는 질문을 던져요." },
         { key: "coda", title: "코다", original: "CODA", year: 2021, genre: "교훈·의미", director: "션 헤이더", blurb: "가족을 사랑하면서도 내 꿈을 향해 가는 딸", moods: ["울고 싶을 때", "설레고 싶을 때"], lesson: "사랑하는 사람을 떠나는 게 아니라, 내 삶을 시작하는 용기에 관한 이야기예요." }
       ];
+
+      /* OTT 제공 정보: 2026-12-21 한국 기준, 키노라이츠·JustWatch에서 확인한 스냅샷 */
+      var OTT_AS_OF = "2026년 12월 21일";
+      var PLATFORM_COLORS = {
+        "넷플릭스": "#e50914", "디즈니+": "#1f80e0", "티빙": "#ff153c",
+        "웨이브": "#1351f9", "왓챠": "#ff0558", "쿠팡플레이": "#00a8e1",
+        "애플TV+": "#8e8e93", "씨네폭스": "#f59e0b"
+      };
+      var OTT = {
+        "interstellar": { sub: ["넷플릭스", "웨이브"] },
+        "lalaland": { sub: ["웨이브", "왓챠"] },
+        "before-sunrise": { sub: ["웨이브", "쿠팡플레이"], note: "쿠팡플레이에서는 2027년 1월 31일 종료 예정이에요." },
+        "eternal-sunshine": { sub: ["쿠팡플레이"] },
+        "about-time": { sub: ["웨이브", "쿠팡플레이"] },
+        "grand-budapest": { sub: ["디즈니+"] },
+        "forrest-gump": { sub: ["왓챠"] },
+        "shawshank": { sub: ["넷플릭스", "쿠팡플레이"], note: "쿠팡플레이에서는 2027년 1월 31일 종료 예정이에요." },
+        "whiplash": { sub: ["넷플릭스", "티빙", "웨이브", "왓챠"] },
+        "eeaao": { sub: ["넷플릭스", "티빙", "웨이브", "왓챠"] },
+        "past-lives": { sub: ["넷플릭스", "티빙"] },
+        "spirited-away": { sub: ["넷플릭스"] },
+        "coco": { sub: ["디즈니+"] },
+        "soul": { sub: ["디즈니+"] },
+        "inside-out": { sub: ["디즈니+"] },
+        "little-forest": { sub: ["넷플릭스"] },
+        "microhabitat": { sub: ["넷플릭스", "왓챠"] },
+        "house-of-hummingbird": { sub: ["넷플릭스", "왓챠"] },
+        "call-me": { sub: ["웨이브"] },
+        "begin-again": { sub: ["넷플릭스", "티빙", "왓챠"] },
+        "dead-poets-society": { sub: ["디즈니+", "쿠팡플레이"], note: "쿠팡플레이에서는 2027년 1월 31일 종료 예정이에요." },
+        "truman-show": { sub: [], rent: ["웨이브"] },
+        "good-will-hunting": { sub: ["쿠팡플레이"], note: "쿠팡플레이에서는 2026년 12월 30일 종료 예정이에요. 보려면 서두르세요." },
+        "life-is-beautiful": { sub: [], rent: ["티빙"] },
+        "three-idiots": { sub: [], rent: [] },
+        "wall-e": { sub: ["디즈니+"] },
+        "up": { sub: ["디즈니+"] },
+        "walter-mitty": { sub: ["디즈니+"] },
+        "wonder": { sub: ["넷플릭스", "티빙", "왓챠"] },
+        "green-book": { sub: ["티빙", "웨이브", "왓챠"] },
+        "shoplifters": { sub: [], rent: ["웨이브", "씨네폭스"] },
+        "coda": { sub: ["웨이브", "쿠팡플레이"] }
+      };
+      function ottOf(movie) { return OTT[movie.key] || { sub: [], rent: [] }; }
+      function ottChip(name) {
+        var color = PLATFORM_COLORS[name] || "#8e8e93";
+        return '<span class="ott-chip"><span class="dot" style="background:' + color + '" aria-hidden="true"></span>' + esc(name) + "</span>";
+      }
+      function ottRowHtml(movie) {
+        var o = ottOf(movie);
+        if (o.sub && o.sub.length) {
+          return '<span class="ott-row" aria-label="구독으로 볼 수 있는 OTT: ' + esc(o.sub.join(", ")) + '">' +
+            o.sub.map(ottChip).join("") + "</span>";
+        }
+        if (o.rent && o.rent.length) {
+          return '<span class="ott-row" aria-label="구독 제공 없음, 대여·구매 가능: ' + esc(o.rent.join(", ")) + '">' +
+            '<span class="ott-chip muted">구독 없음 · 대여 ' + esc(o.rent.join(" · ")) + "</span></span>";
+        }
+        return '<span class="ott-row"><span class="ott-chip muted">지금은 국내 OTT에 없어요</span></span>';
+      }
 
       var STORAGE_KEY = "insaengyeonghwa-list-v1";
       var EMPTY = { watched: false, want: false, rating: 0, memo: "", watchedAt: null };
@@ -428,6 +504,7 @@
               '<h3 class="serif">' + esc(pick.title) + "</h3>" +
               '<p class="pick-meta">' + pick.year + " · " + esc(pick.genre) + " · " + esc(pick.director) + "</p>" +
               '<p class="pick-blurb">' + esc(pick.blurb) + "</p>" +
+              '<div class="pick-ott"><span class="ott-label">어디서 볼 수 있나요?</span>' + ottRowHtml(pick) + "</div>" +
               '<div class="pick-actions">' +
                 '<button type="button" class="pill' + (s.want ? " want-on" : "") + '" id="pick-want" aria-pressed="' + s.want + '">' + iconHeart(15, s.want) + " 보고싶어요</button>" +
                 '<button type="button" class="pill" id="pick-other">' + ICON_SHUFFLE + " 다른 영화</button>" +
@@ -484,7 +561,9 @@
           if (status === "watched" && !s.watched) return false;
           if (status === "unwatched" && s.watched) return false;
           if (status === "want" && !s.want) return false;
-          if (q && (m.title + " " + m.original + " " + m.director + " " + m.genre + " " + (m.lesson || "")).toLowerCase().indexOf(q) === -1) return false;
+          var o = ottOf(m);
+          var ottText = (o.sub || []).concat(o.rent || []).join(" ");
+          if (q && (m.title + " " + m.original + " " + m.director + " " + m.genre + " " + (m.lesson || "") + " " + ottText).toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
         if (sort === "year-desc") list = list.slice().sort(function (a, b) { return b.year - a.year; });
@@ -515,6 +594,7 @@
             '<span class="card-title serif">' + esc(m.title) + "</span>" +
             '<span class="card-meta">' + m.year + " · " + esc(m.genre) + "</span>" +
             '<span class="card-blurb">' + esc(m.blurb) + "</span>" +
+            ottRowHtml(m) +
             stars +
           "</button>" +
         "</li>";
@@ -615,6 +695,18 @@
             '" aria-label="별점 ' + n + '점" aria-pressed="' + (s.rating === n) + '">' + iconStar(28, n <= s.rating) + "</button>";
         }
         if (s.rating > 0) stars += '<span class="score">' + s.rating + "점</span>";
+        var o = ottOf(movie);
+        var ottBox = '<div class="ott-box"><p class="ott-title">어디서 볼 수 있나요?</p>';
+        if (o.sub && o.sub.length) {
+          ottBox += '<div class="ott-row">' + o.sub.map(ottChip).join("") + "</div>" +
+            '<p class="ott-sub">구독 중인 플랫폼에서 바로 볼 수 있어요.</p>';
+        } else if (o.rent && o.rent.length) {
+          ottBox += '<p class="ott-sub">구독으로 볼 수 있는 곳은 없어요. ' + esc(o.rent.join(" · ")) + "에서 대여·구매할 수 있어요.</p>";
+        } else {
+          ottBox += '<p class="ott-sub">지금은 국내 OTT에서 볼 수 있는 곳이 확인되지 않았어요.</p>';
+        }
+        if (o.note) ottBox += '<p class="ott-sub">' + esc(o.note) + "</p>";
+        ottBox += '<p class="ott-asof">' + OTT_AS_OF + " 한국 기준 · 제공 여부는 바뀔 수 있어요</p></div>";
         sheet.innerHTML =
           '<button type="button" class="close" id="sheet-close" aria-label="닫기">' + ICON_X + "</button>" +
           '<div class="sheet-top">' +
@@ -629,6 +721,7 @@
           "</div>" +
           '<p class="sheet-blurb">' + esc(movie.blurb) + "</p>" +
           (movie.lesson ? '<div class="lesson-box"><p class="lesson-label">이 영화가 남기는 것</p><p>' + esc(movie.lesson) + "</p></div>" : "") +
+          ottBox +
           watchedAt +
           '<div class="sheet-actions">' +
             '<button type="button" id="sheet-watched" class="' + (s.watched ? "watched-on" : "") + '" aria-pressed="' + s.watched + '">' +
